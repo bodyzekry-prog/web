@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>سنابل | مخبز ومطعم</title>
+<title>مخابز ومطاعم الرغيف الساخن</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf6ee;--card:#fff;--br:#6b4226;--be:#ecdcc3;--tx:#3a2a1d;--ac:#c77b30}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7}
 header{position:sticky;top:0;z-index:5;background:#fffaf2ee;border-bottom:1px solid var(--be);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 4%}
-header b{font-size:1.4rem;color:var(--br);margin-inline-end:auto}
+header b{font-size:1.15rem;color:var(--br);margin-inline-end:auto}
 button,.btn{font:inherit;cursor:pointer;border:0;border-radius:30px;padding:6px 16px;background:var(--br);color:#fff;transition:.25s;text-decoration:none;display:inline-block}
 button:hover,.btn:hover{background:var(--ac);transform:translateY(-2px)}
 nav button{background:none;color:var(--br)}
@@ -48,7 +48,7 @@ footer{text-align:center;padding:20px;background:var(--br);color:#fff}
 <body>
 <header><b>🌾 <span id="brand"></span></b><nav id="nav"></nav><button id="lang">EN</button></header>
 <main id="app"></main>
-<footer>© 2026 سنابل · Sanabel</footer>
+<footer>© 2026 مخابز ومطاعم الرغيف الساخن · Hot Bread</footer>
 <a id="wa" class="btn" target="_blank">WhatsApp</a>
 <div id="toast" role="status"></div>
 <script>
@@ -90,15 +90,16 @@ const list=cats=>grid(S.items.filter(p=>cats.includes(p.cat)&&(p.ar+p.en+p.desc)
 const shop=(title,cats)=>`<h2>${title}</h2><input id="q" placeholder="🔍 ${t('ابحث عن منتج','Search')}" value="${esc(q)}"><div id="res">${list(cats)}</div>`;
 
 const V={
-home:()=>`<div class="hero"><h1>${t('من فرننا إلى مائدتك','From our oven to your table')}</h1><p>${t('خبز طازج وأطباق شهية كل يوم','Fresh bread and tasty dishes daily')}</p><i>🥖</i><i>🍕</i><i>🧁</i><br><button data-go="bake">${t('تسوق المخبز','Shop bakery')}</button> <button data-go="rest">${t('قائمة المطعم','Our menu')}</button></div>
+home:()=>`<div class="hero"><h1>${t('من فرننا إلى مائدتك','From our oven to your table')}</h1><p>${t('خبز طازج وأطباق شهية كل يوم','Fresh bread and tasty dishes daily')}</p><i>🥖</i><i>🍕</i><i>🧁</i><br><button data-go="bake">${t('تسوق المخبز','Shop bakery')}</button> <button data-go="rest">${t('قائمة المطعم','Our menu')}</button><br><button data-go="all" style="margin-top:10px;min-width:180px">${t('الجميع','All')}</button></div>
 <h2>${t('الأكثر مبيعاً','Best sellers')}</h2>${grid([...S.items].sort((a,b)=>b.sold-a.sold).slice(0,3))}
 <h2>${t('العروض','Offers')}</h2>${grid(S.items.filter(p=>p.off))}`,
 bake:()=>shop(t('المخبز والحلويات','Bakery'),BAKE),
 rest:()=>shop(t('قائمة المطعم','Restaurant menu'),REST),
+all:()=>shop(t('جميع المنتجات','All products'),[...BAKE,...REST]),
 cart:()=>`<h2>${t('سلة المشتريات','Your cart')}</h2>${S.cart.map((c,i)=>`<div class="card row"><span>${esc(c.name)}</span><span><button data-qty="${i},-1">−</button> ${c.n} <button data-qty="${i},1">+</button></span><b>${money(c.price*c.n)}</b></div>`).join('')||`<p>${t('السلة فارغة','Cart is empty')}</p>`}
 <h2>${t('الإجمالي','Total')}: ${money(total())}</h2>${S.cart.length?`<form id="order" class="card"><input name="name" required placeholder="${t('الاسم','Name')}"><input name="tel" required type="tel" placeholder="${t('الهاتف','Phone')}"><input name="addr" required placeholder="${t('عنوان التوصيل','Address')}"><select name="pay"><option>${t('نقداً عند الاستلام','Cash on delivery')}</option><option>${t('دفع إلكتروني (تجريبي)','Online (demo)')}</option></select><button>${t('تأكيد الطلب','Place order')}</button></form>`:''}`,
 about:()=>`<h2>${t('من نحن','About us')}</h2><div class="card"><p>${t('مخبز ومطعم عائلي يقدم الخبز والحلويات والوجبات بمكونات طازجة وجودة ثابتة، مع خدمة التوصيل وطلبات المناسبات.','A family bakery and restaurant serving fresh food, with delivery and custom orders.')}</p></div>`,
-contact:()=>`<h2>${t('اتصل بنا','Contact')}</h2><div class="card">📞 +974 0000 0000<br>✉️ info@example.com<br>📍 ${t('الدوحة، قطر','Doha, Qatar')}<br>Instagram · Facebook: @sanabel</div>
+contact:()=>`<h2>${t('اتصل بنا','Contact')}</h2><div class="card">📞 +974 0000 0000<br>✉️ info@example.com<br>📍 ${t('الدوحة، قطر','Doha, Qatar')}<br>Instagram · Facebook: @hotbread</div>
 <h2>🎂 ${t('طلب خاص','Custom order')}</h2><form id="custom" class="card"><input name="date" type="date" required><textarea name="d" required placeholder="${t('صف الكعكة: الحجم، النكهة، العبارة','Describe your cake')}"></textarea><button>${t('إرسال عبر واتساب','Send via WhatsApp')}</button></form>`,
 admin:()=>{const sales=S.orders.reduce((s,o)=>s+o.total,0),profit=S.orders.reduce((s,o)=>s+o.profit,0),cu=new Set(S.orders.map(o=>o.tel));
 return `<h2>لوحة التحكم</h2><div class="grid">${[['المبيعات',money(sales)],['الربح التقديري',money(profit)],['الطلبات',S.orders.length],['العملاء',cu.size]].map(x=>`<div class="card">${x[0]}<h2>${x[1]}</h2></div>`).join('')}</div>
@@ -108,7 +109,7 @@ return `<h2>لوحة التحكم</h2><div class="grid">${[['المبيعات',m
 
 function render(){
 document.documentElement.lang=t('ar','en');document.documentElement.dir=t('rtl','ltr');
-$('#brand').textContent=t('سنابل','Sanabel');$('#lang').textContent=t('EN','ع');
+$('#brand').textContent=t('مخابز ومطاعم الرغيف الساخن','Hot Bread Bakeries & Restaurants');$('#lang').textContent=t('EN','ع');
 const n=S.cart.reduce((s,c)=>s+c.n,0);
 $('#nav').innerHTML=Object.entries(PAGES).map(([k,v])=>`<button data-go="${k}" class="${k==page?'on':''}">${v[L]}${k=='cart'&&n?' ('+n+')':''}</button>`).join('');
 $('#app').innerHTML=V[page]();
@@ -126,7 +127,7 @@ else if(d.rev){const s=+prompt(t('تقييمك من 1 إلى 5','Rate 1 to 5'));
 else if(d.del){if(!confirm('حذف المنتج؟'))return;S.items=S.items.filter(p=>p.id!=d.del);S.cart=S.cart.filter(c=>c.id!=d.del)}
 else return;render()});
 
-document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;$('#res').innerHTML=list(page=='bake'?BAKE:REST)}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;$('#res').innerHTML=list(page=='bake'?BAKE:page=='rest'?REST:[...BAKE,...REST])}});
 document.addEventListener('change',e=>{const d=e.target.dataset;
 if(d.st){S.orders[d.st].st=e.target.value;save();toast('تم تحديث الحالة')}
 if(d.ed){const[id,k]=d.ed.split(',');find(id)[k]=Math.min(k=='off'?90:1e6,Math.max(0,+e.target.value));save();toast('تم الحفظ')}});
