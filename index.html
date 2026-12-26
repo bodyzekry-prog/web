@@ -55,19 +55,94 @@ footer{text-align:center;padding:20px;background:var(--br);color:#fff}
 const PHONE='97400000000';
 const $=s=>document.querySelector(s);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const save=()=>{try{localStorage.setItem('sanabel',JSON.stringify(S))}catch{}};
+const save=()=>{try{localStorage.setItem('hotbread-v2',JSON.stringify(S))}catch{}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const P=(id,cat,ar,en,price,cost,icon,desc,off=0)=>({id,cat,ar,en,price,cost,icon,desc,off,stock:30,sold:0,img:'',rev:[]});
-const S=load('sanabel',{cart:[],orders:[],items:[
-P(1,'خبز','خبز بلدي','Country bread',8,3,'🍞','دقيق قمح، خميرة، ماء، ملح'),
-P(2,'معجنات','كرواسون بالزبدة','Butter croissant',10,4,'🥐','دقيق، زبدة، حليب (جلوتين، ألبان)'),
-P(3,'حلويات','تارت الفراولة','Strawberry tart',22,9,'🍰','دقيق، بيض، كريمة، فراولة',15),
-P(4,'كعك وبسكويت','كوكيز الشوكولاتة','Choco cookies',15,6,'🍪','دقيق، زبدة، بيض، شوكولاتة'),
-P(5,'مقبلات','حمص','Hummus',14,5,'🥣','حمص، طحينة (سمسم)، ليمون'),
-P(6,'وجبات رئيسية','دجاج مشوي','Grilled chicken',42,19,'🍗','دجاج، أرز، خضار'),
-P(7,'بيتزا','بيتزا مارغريتا','Margherita',35,13,'🍕','عجين، طماطم، موزاريلا',10),
-P(8,'سندويشات','برجر لحم','Beef burger',30,14,'🍔','لحم بقري، خبز بريوش، خس'),
-P(9,'مشروبات','عصير برتقال','Orange juice',12,4,'🍊','برتقال طازج')]});
+const MENU=[["خبز","عجينه روتي (1 كيلو)","Rotti Dough (1 kg)",5,"🥖"],
+["خبز","باتون ساليه ساده (1 كيلو)","Plain Batounsalle (1 kg)",25,"🥖"],
+["خبز","باتون ساليه بالحبوب (1 كيلو)","Seeds Batounsalle (1 kg)",30,"🥖"],
+["خبز","منين ساده (1 كيلو)","Plain Mneen (1 kg)",18,"🥖"],
+["خبز","منين بالحبوب (1 كيلو)","Seeds Mneen (1 kg)",20,"🥖"],
+["كعك وبسكويت","منين تمر (1 كيلو)","Date Mneen (1 kg)",22,"🍪"],
+["كعك وبسكويت","منين تمر سمسم (1 كيلو)","Sesame Mneen Date (1 kg)",30,"🍪"],
+["كعك وبسكويت","معمول تمر سمسم (1 كيلو)","Sesame Mamoul Date (1 kg)",30,"🍪"],
+["كعك وبسكويت","معمول تمر ملفوف (1 كيلو)","Malfouf Date (1 kg)",30,"🍪"],
+["كعك وبسكويت","معمول شمس بالتمر (1 كيلو)","Sun Date Maamoul (1 kg)",30,"🍪"],
+["كعك وبسكويت","عسليه بالتمر (1 كيلو)","Date Asaleya Fingers (1 kg)",30,"🍪"],
+["كعك وبسكويت","معمول تمر فستق (1 كيلو)","Pistachio Mamoul (1 kg)",35,"🍪"],
+["كعك وبسكويت","معمول ملبن (1 كيلو)","Milky Mamoul (1 kg)",35,"🍪"],
+["كعك وبسكويت","بسكويت نشادر (1 كيلو)","Nashader Biscuit (1 kg)",30,"🍪"],
+["كعك وبسكويت","انس (1 كيلو)","Anas (1 kg)",30,"🍪"],
+["كعك وبسكويت","بسكويت مشكل (1 كيلو)","Mixed Biscuits (1 kg)",35,"🍪"],
+["كعك وبسكويت","بيتيفور مالح (1 كيلو)","Salted Petifor (1 kg)",50,"🍪"],
+["كعك وبسكويت","برازق (1 كيلو)","Barazeq (1 kg)",40,"🍪"],
+["خبز","فايش (1 كيلو)","Fayesh (1 kg)",20,"🥖"],
+["كعك وبسكويت","قرص نواعم ساده (1 كيلو)","Plain Qursa (1 kg)",18,"🍪"],
+["كعك وبسكويت","قرص نواعم بالتمر (1 كيلو)","Date Qursa (1 kg)",22,"🍪"],
+["معجنات","بوريك بالجبنه (1 كيلو)","Boorekk Cheese (1 kg)",25,"🥐"],
+["خبز","بقسم ابيض (1 كيلو)","White Toast (1 kg)",18,"🥖"],
+["خبز","بقسم اسمر (1 كيلو)","Brown Toast (1 kg)",20,"🥖"],
+["خبز","كوروسينا سمسم عادي او مدور (1 كيلو)","Sesame Bread sticks or Round (1 kg)",22,"🥖"],
+["خبز","كوروسينا ساده (1 كيلو)","Plain Bread sticks (1 kg)",18,"🥖"],
+["خبز","بقسم مطحون (1 كيلو)","Breadcrumbs (1 kg)",10,"🥖"],
+["حلويات","تورته خاصه (صغيرة)","Special Cake (Small)",50,"🎂"],
+["حلويات","تورته خاصه (كبيرة)","Special Cake (Large)",70,"🎂"],
+["كعك وبسكويت","بيتيفور (1 كيلو)","Petifour (1 kg)",50,"🍪"],
+["حلويات","بقلاوه مشكل (1 كيلو)","Mixed Baklava (1 kg)",50,"🍯"],
+["حلويات","كنافه برمه او اساور (1 كيلو)","Borma OrKunafa (1 kg)",50,"🍯"],
+["حلويات","كنافه ساده (1 كيلو)","Plain Kunafa (1 kg)",30,"🍯"],
+["حلويات","كنافه قشطه (1 كيلو)","Cream Kunafa (1 kg)",34,"🍯"],
+["حلويات","كنافه مكسرات (1 كيلو)","Nuts Kunafa (1 kg)",38,"🍯"],
+["حلويات","شعبيات قشطه (1 كيلو)","Cream Baklava (1 kg)",30,"🍯"],
+["حلويات","بسبوسه ساده (1 كيلو)","Plain Basbusa (1 kg)",34,"🍯"],
+["حلويات","بسبوسه مكسرات (1 كيلو)","Nut Basbusa (1 kg)",38,"🍯"],
+["حلويات","بسيمه او هريسه (1 كيلو)","Baseema Or Hareesa (1 kg)",35,"🍯"],
+["حلويات","كنافه عجين (1 كيلو)","Raw Kunafa (1 kg)",16,"🍯"],
+["حلويات","عوامات او صوابع زينب او بلح الشام (1 كيلو)","Zalabya Or Zeinabs (1 kg)",20,"🍯"],
+["حلويات","حلويات مشكل (1 كيلو)","Mixed Sweets (1 kg)",40,"🍯"],
+["سندويشات","ساندوتش شاورما لحم (صغير)","Meat Shawerma Sandwich (Small)",6,"🥙"],
+["سندويشات","ساندوتش شاورما لحم (كبير)","Meat Shawerma Sandwich (Large)",10,"🥙"],
+["سندويشات","ساندوتش شاورما دجاج (صغير)","Chicken Shawerma Sandwich (Small)",6,"🥙"],
+["سندويشات","ساندوتش شاورما دجاج (كبير)","Chicken Shawerma Sandwich (Large)",10,"🥙"],
+["وجبات رئيسية","شاورما لحم (طبق صغير)","Meat Shawerma (Small Plate)",10,"🍖"],
+["وجبات رئيسية","شاورما لحم (طبق وسط)","Meat Shawerma (Medium Plate)",20,"🍖"],
+["وجبات رئيسية","شاورما لحم (طبق كبير)","Meat Shawerma (Large Plate)",30,"🍖"],
+["وجبات رئيسية","شاورما دجاج (طبق صغير)","Chicken Shawerma (Small Plate)",10,"🍖"],
+["وجبات رئيسية","شاورما دجاج (طبق وسط)","Chicken Shawerma (Medium Plate)",20,"🍖"],
+["وجبات رئيسية","شاورما دجاج (طبق كبير)","Chicken Shawerma (Large Plate)",30,"🍖"],
+["سندويشات","ساندوتش فلافل","Falafel Sandwich",4,"🥙"],
+["سندويشات","ساندوتش فلافل وباذنجان","Eggplant Falafel Sandwich",5,"🥙"],
+["سندويشات","ساندوتش فلافل وبيض","Egg Falafel Sandwich",5,"🥙"],
+["سندويشات","ساندوتش فول","Foul Sandwich",4,"🥙"],
+["سندويشات","ساندوتش فول باذنجان","Eggplant Foul Sandwich",5,"🥙"],
+["سندويشات","ساندوتش فول بالبيض","Egg Foul Sandwich",5,"🥙"],
+["مقبلات","مكس فطائر صغيره 3 قطع","Mini Mix Pies (3 Pcs)",6,"🍽️"],
+["مقبلات","فول (علبه صغيرة)","Foul (Small Plate)",4,"🍽️"],
+["مقبلات","فول (علبه كبيرة)","Foul (Large Plate)",6,"🍽️"],
+["مقبلات","فلافل قماطي (4 حبات)","Falafel Qamaty (4 Pcs)",1,"🧆"],
+["مقبلات","فلافل وسط (2 حبه)","Falafel Medium (2 Pcs)",1,"🧆"],
+["مقبلات","فلافل كبيرة (1 حبه)","Falafel Large (1 Pcs)",1,"🧆"],
+["مقبلات","فلافل بسطرمه (1 حبه)","Falafel Pastrami (1 Pcs)",3,"🧆"],
+["مقبلات","فلافل كيري (1 حبه)","Falafel Kiri (1 Pcs)",2,"🧆"],
+["مقبلات","فلافل شطة (1 حبه)","Falafel spicy (1 Pcs)",1,"🧆"],
+["وجبات رئيسية","بوكس الروقان","Rawaan box",50,"🍱"],
+["وجبات رئيسية","بوكس الحبايب","El-habayeb box",70,"🍱"],
+["مقبلات","قرنبيط","Cauliflower",1,"🍽️"],
+["مقبلات","كبده (علبه صغيرة)","Liver (Small Plate)",6,"🍽️"],
+["مقبلات","كبده (علبه كبيرة)","Liver (Large Plate)",12,"🍽️"],
+["مقبلات","باذنجان (علبه صغيرة)","Eggplant (Small Plate)",4,"🍽️"],
+["مقبلات","باذنجان (علبه كبيرة)","Eggplant (Large Plate)",6,"🍽️"],
+["مقبلات","بطاطس مهروسه (علبه صغيرة)","Mashed potatos (Small Plate)",5,"🍽️"],
+["مقبلات","بطاطس مهروسه (علبه كبيرة)","Mashed potatos (Large Plate)",10,"🍽️"],
+["مقبلات","مسقعه (علبه صغيرة)","Mesakaa Plate (Small Plate)",4,"🍽️"],
+["مقبلات","مسقعه (علبه كبيرة)","Mesakaa (Large Plate)",6,"🍽️"],
+["مقبلات","بيض بالجبنه (علبه صغيرة)","Egg With Cheese (Small Plate)",6,"🍽️"],
+["مقبلات","بيض بالجبنه (علبه كبيرة)","Egg With Cheese (Large Plate)",12,"🍽️"],
+["مقبلات","جبنه (علبه صغيرة)","Fetta Cheese (Small Plate)",6,"🍽️"],
+["مقبلات","جبنه (علبه كبيرة)","Fetta Cheese (Large Plate)",12,"🍽️"],
+["مقبلات","جبنه حادقه (علبه صغيرة)","Chili Cheese (Small Plate)",6,"🍽️"],
+["مقبلات","جبنه حادقه (علبه كبيرة)","Chili Cheese (Large Plate)",12,"🍽️"]];
+const S=load('hotbread-v2',{cart:[],orders:[],items:MENU.map(([cat,ar,en,price,icon],i)=>({...P(i+1,cat,ar,en,price,null,icon,''),stock:999}))});
 const BAKE=['خبز','معجنات','حلويات','كعك وبسكويت'],REST=['مقبلات','وجبات رئيسية','بيتزا','سندويشات','مشروبات'];
 const PAGES={home:['الرئيسية','Home'],bake:['المخبز','Bakery'],rest:['المطعم','Restaurant'],cart:['السلة','Cart'],about:['من نحن','About'],contact:['اتصل بنا','Contact'],admin:['الإدارة','Admin']};
 let page='home',L=0,q='';
@@ -82,7 +157,6 @@ function card(p){const r=p.rev.length?(p.rev.reduce((s,v)=>s+v.s,0)/p.rev.length
 return `<div class="card"><div class="pic">${p.img?`<img src="${esc(p.img)}" alt="">`:`<span>${esc(p.icon)}</span>`}</div>
 <h3>${esc(t(p.ar,p.en))}</h3><small>${esc(p.desc)}</small>
 <div class="row"><b>${money(price(p))} ${p.off?`<span class="old">${p.price}</span>`:''}</b><button data-rev="${p.id}">⭐ ${r}</button></div>
-${REST.includes(p.cat)?`<select id="x${p.id}"><option value="0">${t('بدون إضافات','No extras')}</option><option value="4">${t('جبنة إضافية','Extra cheese')} +4</option><option value="3">${t('صوص خاص','Special sauce')} +3</option></select>`:''}
 <button data-add="${p.id}" ${p.stock<1?'disabled':''}>${p.stock<1?t('نفد','Sold out'):t('أضف للسلة','Add to cart')}</button>
 ${p.rev.slice(-2).map(v=>`<div><small>💬 ${esc(v.c)}</small></div>`).join('')}</div>`}
 const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:`<p>${t('لا توجد نتائج','No results')}</p>`;
@@ -92,7 +166,7 @@ const shop=(title,cats)=>`<h2>${title}</h2><input id="q" placeholder="🔍 ${t('
 const V={
 home:()=>`<div class="hero"><h1>${t('من فرننا إلى مائدتك','From our oven to your table')}</h1><p>${t('خبز طازج وأطباق شهية كل يوم','Fresh bread and tasty dishes daily')}</p><i>🥖</i><i>🍕</i><i>🧁</i><br><button data-go="bake">${t('تسوق المخبز','Shop bakery')}</button> <button data-go="rest">${t('قائمة المطعم','Our menu')}</button><br><button data-go="all" style="margin-top:10px;min-width:180px">${t('الجميع','All')}</button></div>
 <h2>${t('الأكثر مبيعاً','Best sellers')}</h2>${grid([...S.items].sort((a,b)=>b.sold-a.sold).slice(0,3))}
-<h2>${t('العروض','Offers')}</h2>${grid(S.items.filter(p=>p.off))}`,
+${S.items.some(p=>p.off)?`<h2>${t('العروض','Offers')}</h2>${grid(S.items.filter(p=>p.off))}`:''}`,
 bake:()=>shop(t('المخبز والحلويات','Bakery'),BAKE),
 rest:()=>shop(t('قائمة المطعم','Restaurant menu'),REST),
 all:()=>shop(t('جميع المنتجات','All products'),[...BAKE,...REST]),
@@ -102,7 +176,7 @@ about:()=>`<h2>${t('من نحن','About us')}</h2><div class="card"><p>${t('مخ
 contact:()=>`<h2>${t('اتصل بنا','Contact')}</h2><div class="card">📞 +974 0000 0000<br>✉️ info@example.com<br>📍 ${t('الدوحة، قطر','Doha, Qatar')}<br>Instagram · Facebook: @hotbread</div>
 <h2>🎂 ${t('طلب خاص','Custom order')}</h2><form id="custom" class="card"><input name="date" type="date" required><textarea name="d" required placeholder="${t('صف الكعكة: الحجم، النكهة، العبارة','Describe your cake')}"></textarea><button>${t('إرسال عبر واتساب','Send via WhatsApp')}</button></form>`,
 admin:()=>{const sales=S.orders.reduce((s,o)=>s+o.total,0),profit=S.orders.reduce((s,o)=>s+o.profit,0),cu=new Set(S.orders.map(o=>o.tel));
-return `<h2>لوحة التحكم</h2><div class="grid">${[['المبيعات',money(sales)],['الربح التقديري',money(profit)],['الطلبات',S.orders.length],['العملاء',cu.size]].map(x=>`<div class="card">${x[0]}<h2>${x[1]}</h2></div>`).join('')}</div>
+return `<h2>لوحة التحكم</h2><div class="grid">${[['المبيعات',money(sales)],['الربح (للمنتجات معروفة التكلفة)',money(profit)],['الطلبات',S.orders.length],['العملاء',cu.size]].map(x=>`<div class="card">${x[0]}<h2>${x[1]}</h2></div>`).join('')}</div>
 <h2>الطلبات والعملاء</h2><div class="scroll"><table><tr><th>العميل</th><th>العنوان</th><th>المبلغ</th><th>الحالة</th></tr>${S.orders.map((o,i)=>`<tr><td>${esc(o.name)}<br>${esc(o.tel)}</td><td>${esc(o.addr)}</td><td>${money(o.total)}</td><td><select data-st="${i}">${['جديد','قيد التحضير','في الطريق','تم التسليم'].map(s=>`<option ${s==o.st?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table></div>
 <h2>المنتجات (السعر · المخزون · الخصم %)</h2><div class="scroll"><table>${S.items.map(p=>`<tr><td>${esc(p.icon)} ${esc(p.ar)}</td>${['price','stock','off'].map(k=>`<td><input type="number" min="0" ${k=='off'?'max="90"':''} data-ed="${p.id},${k}" value="${p[k]}"></td>`).join('')}<td><button data-del="${p.id}">حذف</button></td></tr>`).join('')}</table></div>
 <h2>إضافة منتج</h2><form id="new" class="card"><input name="ar" required placeholder="الاسم بالعربية"><input name="en" required placeholder="English name"><select name="cat">${[...BAKE,...REST].map(c=>`<option>${c}</option>`).join('')}</select><input name="price" type="number" min="0" step="0.5" required placeholder="السعر"><input name="cost" type="number" min="0" step="0.5" required placeholder="التكلفة"><input name="desc" placeholder="المكونات"><input name="img" type="url" placeholder="رابط الصورة (اختياري)"><button>إضافة</button></form>`}};
@@ -135,7 +209,7 @@ if(d.ed){const[id,k]=d.ed.split(',');find(id)[k]=Math.min(k=='off'?90:1e6,Math.m
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
 if(f.id=='custom'){open(`https://wa.me/${PHONE}?text=${encodeURIComponent('طلب خاص بتاريخ '+v.date+': '+v.d)}`);return}
 if(f.id=='order'){if(S.cart.some(c=>S.cart.filter(o=>o.id==c.id).reduce((s,o)=>s+o.n,0)>find(c.id).stock))return toast(t('الكمية أكبر من المخزون','Exceeds stock'));
- let cost=0;S.cart.forEach(c=>{const p=find(c.id);p.stock-=c.n;p.sold+=c.n;cost+=p.cost*c.n});
+ let cost=0;S.cart.forEach(c=>{const p=find(c.id);p.stock-=c.n;p.sold+=c.n;cost+=(p.cost??c.price)*c.n});
  S.orders.unshift({...v,total:total(),profit:total()-cost,st:'جديد'});S.cart=[];page='home';toast(t('تم استلام طلبك 🎉','Order received 🎉'))}
 if(f.id=='new'){S.items.push({...P(Date.now(),v.cat,v.ar,v.en,+v.price,+v.cost,'🍽️',v.desc),img:v.img});toast('تمت الإضافة')}
 render()});
