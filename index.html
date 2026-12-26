@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سنابل | مخبز ومطعم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--br:#6b4226;--be:#ecdcc3;--tx:#3a2a1d;--ac:#c77b30}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:#fffaf2ee;border-bottom:1px solid var(--be);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 4%}
+header b{font-size:1.4rem;color:var(--br);margin-inline-end:auto}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:30px;padding:6px 16px;background:var(--br);color:#fff;transition:.25s;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--ac);transform:translateY(-2px)}
+nav button{background:none;color:var(--br)}
+nav button.on{background:var(--be)}
+main{max-width:1100px;margin:auto;padding:20px;min-height:70vh}
+h2{color:var(--br);margin:18px 0 10px}
+input,select,textarea{font:inherit;width:100%;padding:8px 12px;border:1px solid var(--be);border-radius:10px;background:#fff;margin:4px 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 4px 14px #6b42261a;animation:up .6s both;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 26px #6b422630}
+.card:nth-child(2n){animation-delay:.1s}.card:nth-child(3n){animation-delay:.2s}
+.pic{height:130px;border-radius:12px;background:linear-gradient(135deg,var(--be),#fff4e0);display:grid;place-items:center;font-size:64px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.card:hover .pic span{animation:wig .6s}
+.hero{text-align:center;padding:50px 16px;border-radius:26px;background:linear-gradient(120deg,#ecdcc3,#fff4e0,#e4c59a);background-size:250% 250%;animation:flow 9s ease infinite}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);color:var(--br);animation:up .9s both}
+.hero i{display:inline-block;font-style:normal;font-size:44px;margin:8px;animation:float 3s ease-in-out infinite}
+.hero i:nth-child(2){animation-delay:.5s}.hero i:nth-child(3){animation-delay:1s}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.old{text-decoration:line-through;opacity:.5;font-size:.85em}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid var(--be);padding:6px;text-align:start}
+.scroll{overflow-x:auto}
+#toast{position:fixed;bottom:20px;left:20px;background:var(--br);color:#fff;padding:10px 20px;border-radius:12px;transform:translateY(120px);transition:.4s;z-index:9}
+#toast.show{transform:none}
+#wa{position:fixed;bottom:20px;right:20px;background:#1fa855;animation:pulse 2s infinite;z-index:8}
+footer{text-align:center;padding:20px;background:var(--br);color:#fff}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes flow{50%{background-position:100% 100%}}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes wig{30%{transform:rotate(-12deg)}70%{transform:rotate(12deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #1fa85533}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>🌾 <span id="brand"></span></b><nav id="nav"></nav><button id="lang">EN</button></header>
+<main id="app"></main>
+<footer>© 2026 سنابل · Sanabel</footer>
+<a id="wa" class="btn" target="_blank">WhatsApp</a>
+<div id="toast" role="status"></div>
+<script>
+const PHONE='97400000000';
+const $=s=>document.querySelector(s);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=()=>{try{localStorage.setItem('sanabel',JSON.stringify(S))}catch{}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P=(id,cat,ar,en,price,cost,icon,desc,off=0)=>({id,cat,ar,en,price,cost,icon,desc,off,stock:30,sold:0,img:'',rev:[]});
+const S=load('sanabel',{cart:[],orders:[],items:[
+P(1,'خبز','خبز بلدي','Country bread',8,3,'🍞','دقيق قمح، خميرة، ماء، ملح'),
+P(2,'معجنات','كرواسون بالزبدة','Butter croissant',10,4,'🥐','دقيق، زبدة، حليب (جلوتين، ألبان)'),
+P(3,'حلويات','تارت الفراولة','Strawberry tart',22,9,'🍰','دقيق، بيض، كريمة، فراولة',15),
+P(4,'كعك وبسكويت','كوكيز الشوكولاتة','Choco cookies',15,6,'🍪','دقيق، زبدة، بيض، شوكولاتة'),
+P(5,'مقبلات','حمص','Hummus',14,5,'🥣','حمص، طحينة (سمسم)، ليمون'),
+P(6,'وجبات رئيسية','دجاج مشوي','Grilled chicken',42,19,'🍗','دجاج، أرز، خضار'),
+P(7,'بيتزا','بيتزا مارغريتا','Margherita',35,13,'🍕','عجين، طماطم، موزاريلا',10),
+P(8,'سندويشات','برجر لحم','Beef burger',30,14,'🍔','لحم بقري، خبز بريوش، خس'),
+P(9,'مشروبات','عصير برتقال','Orange juice',12,4,'🍊','برتقال طازج')]});
+const BAKE=['خبز','معجنات','حلويات','كعك وبسكويت'],REST=['مقبلات','وجبات رئيسية','بيتزا','سندويشات','مشروبات'];
+const PAGES={home:['الرئيسية','Home'],bake:['المخبز','Bakery'],rest:['المطعم','Restaurant'],cart:['السلة','Cart'],about:['من نحن','About'],contact:['اتصل بنا','Contact'],admin:['الإدارة','Admin']};
+let page='home',L=0,q='';
+const t=(a,e)=>L?e:a;
+const price=p=>+(p.price*(1-p.off/100)).toFixed(2);
+const money=n=>n.toFixed(2)+t(' ر.ق',' QAR');
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2500)};
+const find=id=>S.items.find(p=>p.id==id);
+const total=()=>S.cart.reduce((s,c)=>s+c.price*c.n,0);
+
+function card(p){const r=p.rev.length?(p.rev.reduce((s,v)=>s+v.s,0)/p.rev.length).toFixed(1):'–';
+return `<div class="card"><div class="pic">${p.img?`<img src="${esc(p.img)}" alt="">`:`<span>${esc(p.icon)}</span>`}</div>
+<h3>${esc(t(p.ar,p.en))}</h3><small>${esc(p.desc)}</small>
+<div class="row"><b>${money(price(p))} ${p.off?`<span class="old">${p.price}</span>`:''}</b><button data-rev="${p.id}">⭐ ${r}</button></div>
+${REST.includes(p.cat)?`<select id="x${p.id}"><option value="0">${t('بدون إضافات','No extras')}</option><option value="4">${t('جبنة إضافية','Extra cheese')} +4</option><option value="3">${t('صوص خاص','Special sauce')} +3</option></select>`:''}
+<button data-add="${p.id}" ${p.stock<1?'disabled':''}>${p.stock<1?t('نفد','Sold out'):t('أضف للسلة','Add to cart')}</button>
+${p.rev.slice(-2).map(v=>`<div><small>💬 ${esc(v.c)}</small></div>`).join('')}</div>`}
+const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:`<p>${t('لا توجد نتائج','No results')}</p>`;
+const list=cats=>grid(S.items.filter(p=>cats.includes(p.cat)&&(p.ar+p.en+p.desc).toLowerCase().includes(q.toLowerCase())));
+const shop=(title,cats)=>`<h2>${title}</h2><input id="q" placeholder="🔍 ${t('ابحث عن منتج','Search')}" value="${esc(q)}"><div id="res">${list(cats)}</div>`;
+
+const V={
+home:()=>`<div class="hero"><h1>${t('من فرننا إلى مائدتك','From our oven to your table')}</h1><p>${t('خبز طازج وأطباق شهية كل يوم','Fresh bread and tasty dishes daily')}</p><i>🥖</i><i>🍕</i><i>🧁</i><br><button data-go="bake">${t('تسوق المخبز','Shop bakery')}</button> <button data-go="rest">${t('قائمة المطعم','Our menu')}</button></div>
+<h2>${t('الأكثر مبيعاً','Best sellers')}</h2>${grid([...S.items].sort((a,b)=>b.sold-a.sold).slice(0,3))}
+<h2>${t('العروض','Offers')}</h2>${grid(S.items.filter(p=>p.off))}`,
+bake:()=>shop(t('المخبز والحلويات','Bakery'),BAKE),
+rest:()=>shop(t('قائمة المطعم','Restaurant menu'),REST),
+cart:()=>`<h2>${t('سلة المشتريات','Your cart')}</h2>${S.cart.map((c,i)=>`<div class="card row"><span>${esc(c.name)}</span><span><button data-qty="${i},-1">−</button> ${c.n} <button data-qty="${i},1">+</button></span><b>${money(c.price*c.n)}</b></div>`).join('')||`<p>${t('السلة فارغة','Cart is empty')}</p>`}
+<h2>${t('الإجمالي','Total')}: ${money(total())}</h2>${S.cart.length?`<form id="order" class="card"><input name="name" required placeholder="${t('الاسم','Name')}"><input name="tel" required type="tel" placeholder="${t('الهاتف','Phone')}"><input name="addr" required placeholder="${t('عنوان التوصيل','Address')}"><select name="pay"><option>${t('نقداً عند الاستلام','Cash on delivery')}</option><option>${t('دفع إلكتروني (تجريبي)','Online (demo)')}</option></select><button>${t('تأكيد الطلب','Place order')}</button></form>`:''}`,
+about:()=>`<h2>${t('من نحن','About us')}</h2><div class="card"><p>${t('مخبز ومطعم عائلي يقدم الخبز والحلويات والوجبات بمكونات طازجة وجودة ثابتة، مع خدمة التوصيل وطلبات المناسبات.','A family bakery and restaurant serving fresh food, with delivery and custom orders.')}</p></div>`,
+contact:()=>`<h2>${t('اتصل بنا','Contact')}</h2><div class="card">📞 +974 0000 0000<br>✉️ info@example.com<br>📍 ${t('الدوحة، قطر','Doha, Qatar')}<br>Instagram · Facebook: @sanabel</div>
+<h2>🎂 ${t('طلب خاص','Custom order')}</h2><form id="custom" class="card"><input name="date" type="date" required><textarea name="d" required placeholder="${t('صف الكعكة: الحجم، النكهة، العبارة','Describe your cake')}"></textarea><button>${t('إرسال عبر واتساب','Send via WhatsApp')}</button></form>`,
+admin:()=>{const sales=S.orders.reduce((s,o)=>s+o.total,0),profit=S.orders.reduce((s,o)=>s+o.profit,0),cu=new Set(S.orders.map(o=>o.tel));
+return `<h2>لوحة التحكم</h2><div class="grid">${[['المبيعات',money(sales)],['الربح التقديري',money(profit)],['الطلبات',S.orders.length],['العملاء',cu.size]].map(x=>`<div class="card">${x[0]}<h2>${x[1]}</h2></div>`).join('')}</div>
+<h2>الطلبات والعملاء</h2><div class="scroll"><table><tr><th>العميل</th><th>العنوان</th><th>المبلغ</th><th>الحالة</th></tr>${S.orders.map((o,i)=>`<tr><td>${esc(o.name)}<br>${esc(o.tel)}</td><td>${esc(o.addr)}</td><td>${money(o.total)}</td><td><select data-st="${i}">${['جديد','قيد التحضير','في الطريق','تم التسليم'].map(s=>`<option ${s==o.st?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table></div>
+<h2>المنتجات (السعر · المخزون · الخصم %)</h2><div class="scroll"><table>${S.items.map(p=>`<tr><td>${esc(p.icon)} ${esc(p.ar)}</td>${['price','stock','off'].map(k=>`<td><input type="number" min="0" ${k=='off'?'max="90"':''} data-ed="${p.id},${k}" value="${p[k]}"></td>`).join('')}<td><button data-del="${p.id}">حذف</button></td></tr>`).join('')}</table></div>
+<h2>إضافة منتج</h2><form id="new" class="card"><input name="ar" required placeholder="الاسم بالعربية"><input name="en" required placeholder="English name"><select name="cat">${[...BAKE,...REST].map(c=>`<option>${c}</option>`).join('')}</select><input name="price" type="number" min="0" step="0.5" required placeholder="السعر"><input name="cost" type="number" min="0" step="0.5" required placeholder="التكلفة"><input name="desc" placeholder="المكونات"><input name="img" type="url" placeholder="رابط الصورة (اختياري)"><button>إضافة</button></form>`}};
+
+function render(){
+document.documentElement.lang=t('ar','en');document.documentElement.dir=t('rtl','ltr');
+$('#brand').textContent=t('سنابل','Sanabel');$('#lang').textContent=t('EN','ع');
+const n=S.cart.reduce((s,c)=>s+c.n,0);
+$('#nav').innerHTML=Object.entries(PAGES).map(([k,v])=>`<button data-go="${k}" class="${k==page?'on':''}">${v[L]}${k=='cart'&&n?' ('+n+')':''}</button>`).join('');
+$('#app').innerHTML=V[page]();
+$('#wa').href=`https://wa.me/${PHONE}`;save()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(b.id=='lang')L=1-L;
+else if(d.go){page=d.go;q='';scrollTo(0,0)}
+else if(d.add){const p=find(d.add),x=+($('#x'+p.id)?.value||0),name=t(p.ar,p.en)+(x?' + '+$('#x'+p.id).selectedOptions[0].text:'');
+ if(S.cart.filter(c=>c.id==p.id).reduce((s,c)=>s+c.n,0)>=p.stock)return toast(t('لا يوجد مخزون كاف','Not enough stock'));
+ const c=S.cart.find(c=>c.id==p.id&&c.x==x);c?c.n++:S.cart.push({id:p.id,x,name,price:price(p)+x,n:1});toast(t('تمت الإضافة ✓','Added ✓'))}
+else if(d.qty){const[i,v]=d.qty.split(',').map(Number),c=S.cart[i];
+ if(v>0&&S.cart.filter(o=>o.id==c.id).reduce((s,o)=>s+o.n,0)>=find(c.id).stock)return;c.n+=v;if(c.n<1)S.cart.splice(i,1)}
+else if(d.rev){const s=+prompt(t('تقييمك من 1 إلى 5','Rate 1 to 5'));if(!(s>=1&&s<=5))return;find(d.rev).rev.push({s,c:prompt(t('تعليقك','Comment'))||''})}
+else if(d.del){if(!confirm('حذف المنتج؟'))return;S.items=S.items.filter(p=>p.id!=d.del);S.cart=S.cart.filter(c=>c.id!=d.del)}
+else return;render()});
+
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;$('#res').innerHTML=list(page=='bake'?BAKE:REST)}});
+document.addEventListener('change',e=>{const d=e.target.dataset;
+if(d.st){S.orders[d.st].st=e.target.value;save();toast('تم تحديث الحالة')}
+if(d.ed){const[id,k]=d.ed.split(',');find(id)[k]=Math.min(k=='off'?90:1e6,Math.max(0,+e.target.value));save();toast('تم الحفظ')}});
+
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
+if(f.id=='custom'){open(`https://wa.me/${PHONE}?text=${encodeURIComponent('طلب خاص بتاريخ '+v.date+': '+v.d)}`);return}
+if(f.id=='order'){if(S.cart.some(c=>S.cart.filter(o=>o.id==c.id).reduce((s,o)=>s+o.n,0)>find(c.id).stock))return toast(t('الكمية أكبر من المخزون','Exceeds stock'));
+ let cost=0;S.cart.forEach(c=>{const p=find(c.id);p.stock-=c.n;p.sold+=c.n;cost+=p.cost*c.n});
+ S.orders.unshift({...v,total:total(),profit:total()-cost,st:'جديد'});S.cart=[];page='home';toast(t('تم استلام طلبك 🎉','Order received 🎉'))}
+if(f.id=='new'){S.items.push({...P(Date.now(),v.cat,v.ar,v.en,+v.price,+v.cost,'🍽️',v.desc),img:v.img});toast('تمت الإضافة')}
+render()});
+render();
+</script>
+</body>
+</html>
