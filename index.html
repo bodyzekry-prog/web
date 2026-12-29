@@ -143,7 +143,7 @@ const MENU=[["خبز","عجينه روتي (1 كيلو)","Rotti Dough (1 kg)",5,
 ["مقبلات","جبنه حادقه (علبه صغيرة)","Chili Cheese (Small Plate)",6,"🍽️"],
 ["مقبلات","جبنه حادقه (علبه كبيرة)","Chili Cheese (Large Plate)",12,"🍽️"]];
 const S=load('hotbread-v2',{items:MENU.map(([cat,ar,en,price,icon],i)=>({...P(i+1,cat,ar,en,price,null,icon,''),stock:999}))});
-const BAKE=['خبز','معجنات','حلويات','كعك وبسكويت'],REST=['مقبلات','وجبات رئيسية','بيتزا','سندويشات','مشروبات'];
+const FRIDGE=['الثلاجة'],BAKE=['خبز','معجنات','حلويات','كعك وبسكويت'],REST=['مقبلات','وجبات رئيسية','بيتزا','سندويشات','مشروبات'];
 const PAGES={home:['الرئيسية','Home'],bake:['المخبز','Bakery'],rest:['المطعم','Restaurant'],about:['من نحن','About'],contact:['اتصل بنا','Contact'],admin:['الإدارة','Admin']};
 let page='home',L=0,q='';
 const t=(a,e)=>L?e:a;
@@ -162,19 +162,20 @@ const list=cats=>grid(S.items.filter(p=>cats.includes(p.cat)&&(p.ar+p.en+p.desc)
 const shop=(title,cats)=>`<h2>${title}</h2><input id="q" placeholder="🔍 ${t('ابحث عن منتج','Search')}" value="${esc(q)}"><div id="res">${list(cats)}</div>`;
 
 const V={
-home:()=>`<div class="hero"><h1>${t('من فرننا إلى مائدتك','From our oven to your table')}</h1><p>${t('خبز طازج وأطباق شهية كل يوم','Fresh bread and tasty dishes daily')}</p><i>🥖</i><i>🍕</i><i>🧁</i><br><button data-go="bake">${t('تسوق المخبز','Shop bakery')}</button> <button data-go="rest">${t('قائمة المطعم','Our menu')}</button><br><button data-go="all" style="margin-top:10px;min-width:180px">${t('الجميع','All')}</button></div>
+home:()=>`<div class="hero"><h1>${t('من فرننا إلى مائدتك','From our oven to your table')}</h1><p>${t('خبز طازج وأطباق شهية كل يوم','Fresh bread and tasty dishes daily')}</p><i>🥖</i><i>🍕</i><i>🧁</i><br><button data-go="bake">${t('تسوق المخبز','Shop bakery')}</button> <button data-go="fridge">${t('الثلاجة','Fridge')}</button> <button data-go="rest">${t('قائمة المطعم','Our menu')}</button><br><button data-go="all" style="margin-top:10px;min-width:180px">${t('الجميع','All')}</button></div>
 <h2>${t('الأكثر مبيعاً','Best sellers')}</h2>${grid([...S.items].sort((a,b)=>b.sold-a.sold).slice(0,3))}
 ${S.items.some(p=>p.off)?`<h2>${t('العروض','Offers')}</h2>${grid(S.items.filter(p=>p.off))}`:''}`,
 bake:()=>shop(t('المخبز والحلويات','Bakery'),BAKE),
 rest:()=>shop(t('قائمة المطعم','Restaurant menu'),REST),
-all:()=>shop(t('جميع المنتجات','All products'),[...BAKE,...REST]),
+fridge:()=>shop(t('الثلاجة','Fridge'),FRIDGE),
+all:()=>shop(t('جميع المنتجات','All products'),[...BAKE,...FRIDGE,...REST]),
 about:()=>`<h2>${t('من نحن','About us')}</h2><div class="card"><p>${t('مخبز ومطعم عائلي يقدم الخبز والحلويات والوجبات بمكونات طازجة وجودة ثابتة، مع خدمة التوصيل وطلبات المناسبات.','A family bakery and restaurant serving fresh food, with delivery and custom orders.')}</p></div>`,
 contact:()=>`<h2>${t('اتصل بنا','Contact')}</h2><div class="card">📞 +974 0000 0000<br>✉️ info@example.com<br>📍 ${t('الدوحة، قطر','Doha, Qatar')}<br>Instagram · Facebook: @hotbread</div>
 <h2>🎂 ${t('طلب خاص','Custom order')}</h2><form id="custom" class="card"><input name="date" type="date" required><textarea name="d" required placeholder="${t('صف الكعكة: الحجم، النكهة، العبارة','Describe your cake')}"></textarea><button>${t('إرسال عبر واتساب','Send via WhatsApp')}</button></form>`,
 admin:()=>{
 return `<h2>لوحة التحكم</h2>
 <h2>المنتجات (السعر · المخزون · الخصم %)</h2><div class="scroll"><table>${S.items.map(p=>`<tr><td>${esc(p.icon)} ${esc(p.ar)}</td>${['price','stock','off'].map(k=>`<td><input type="number" min="0" ${k=='off'?'max="90"':''} data-ed="${p.id},${k}" value="${p[k]}"></td>`).join('')}<td><button data-del="${p.id}">حذف</button></td></tr>`).join('')}</table></div>
-<h2>إضافة منتج</h2><form id="new" class="card"><input name="ar" required placeholder="الاسم بالعربية"><input name="en" required placeholder="English name"><select name="cat">${[...BAKE,...REST].map(c=>`<option>${c}</option>`).join('')}</select><input name="price" type="number" min="0" step="0.5" required placeholder="السعر"><input name="cost" type="number" min="0" step="0.5" required placeholder="التكلفة"><input name="desc" placeholder="المكونات"><input name="img" type="url" placeholder="رابط الصورة (اختياري)"><button>إضافة</button></form>`}};
+<h2>إضافة منتج</h2><form id="new" class="card"><input name="ar" required placeholder="الاسم بالعربية"><input name="en" required placeholder="English name"><select name="cat">${[...BAKE,...FRIDGE,...REST].map(c=>`<option>${c}</option>`).join('')}</select><input name="price" type="number" min="0" step="0.5" required placeholder="السعر"><input name="cost" type="number" min="0" step="0.5" required placeholder="التكلفة"><input name="desc" placeholder="المكونات"><input name="img" type="url" placeholder="رابط الصورة (اختياري)"><button>إضافة</button></form>`}};
 
 function render(){
 document.documentElement.lang=t('ar','en');document.documentElement.dir=t('rtl','ltr');
@@ -190,7 +191,7 @@ else if(d.rev){const s=+prompt(t('تقييمك من 1 إلى 5','Rate 1 to 5'));
 else if(d.del){if(!confirm('حذف المنتج؟'))return;S.items=S.items.filter(p=>p.id!=d.del)}
 else return;render()});
 
-document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;$('#res').innerHTML=list(page=='bake'?BAKE:page=='rest'?REST:[...BAKE,...REST])}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;$('#res').innerHTML=list(page=='bake'?BAKE:page=='fridge'?FRIDGE:page=='rest'?REST:[...BAKE,...FRIDGE,...REST])}});
 document.addEventListener('change',e=>{const d=e.target.dataset;
 if(d.ed){const[id,k]=d.ed.split(',');find(id)[k]=Math.min(k=='off'?90:1e6,Math.max(0,+e.target.value));save();toast('تم الحفظ')}});
 
